@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .box   { fill:#f7f7f7; stroke:#333; stroke-width:1.5; }
+      .name  { font-size:14px; font-weight:bold; fill:#222; }
+      .sub   { font-size:11px; fill:#555; }
+      .pin   { font-size:11px; fill:#222; }
+      .net   { font-size:10px; font-weight:bold; }
+      .w     { fill:none; stroke-width:2; }
+      .note  { font-size:11px; fill:#444; }
+    </style>
+  </defs>
+
+  <text x="500" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#222">Smart Irrigation System — Wiring Diagram</text>
+  <text x="500" y="48" text-anchor="middle" class="sub">STM32F103C8T6 (Blue Pill) · Capacitive soil sensor v1.2 · 5 V relay + submersible pump · SSD1306 OLED</text>
+
+  <!-- ============ wires (drawn first, under the boxes' pin stubs) ============ -->
+
+  <!-- 3V3 rail (blue) -->
+  <polyline class="w" stroke="#1565c0" points="390,160 345,160 345,350 240,350"/>
+  <polyline class="w" stroke="#1565c0" points="240,170 345,170"/>
+  <circle cx="345" cy="170" r="3.5" fill="#1565c0"/>
+  <text x="352" y="152" class="net" fill="#1565c0">3V3</text>
+
+  <!-- GND rail (dark) -->
+  <polyline class="w" stroke="#212121" points="300,490 735,490"/>
+  <polyline class="w" stroke="#212121" points="240,380 300,380 300,490"/>
+  <polyline class="w" stroke="#212121" points="240,200 320,200 320,490"/>
+  <polyline class="w" stroke="#212121" points="590,200 620,200 620,490"/>
+  <polyline class="w" stroke="#212121" points="740,230 660,230 660,490"/>
+  <polyline class="w" stroke="#212121" points="690,520 690,490"/>
+  <polyline class="w" stroke="#212121" points="760,420 735,420 735,490"/>
+  <circle cx="320" cy="490" r="3.5" fill="#212121"/>
+  <circle cx="620" cy="490" r="3.5" fill="#212121"/>
+  <circle cx="660" cy="490" r="3.5" fill="#212121"/>
+  <circle cx="690" cy="490" r="3.5" fill="#212121"/>
+  <text x="455" y="507" class="net" fill="#212121">GND (common — all modules and both supplies)</text>
+
+  <!-- +5V (red) -->
+  <polyline class="w" stroke="#c62828" points="630,520 630,90 955,90 955,160 930,160"/>
+  <polyline class="w" stroke="#c62828" points="740,150 715,150 715,90"/>
+  <polyline class="w" stroke="#c62828" points="590,160 630,160"/>
+  <circle cx="715" cy="90" r="3.5" fill="#c62828"/>
+  <circle cx="630" cy="160" r="3.5" fill="#c62828"/>
+  <text x="636" y="82" class="net" fill="#c62828">+5V</text>
+
+  <!-- pump feed through relay contacts (red) -->
+  <polyline class="w" stroke="#c62828" points="930,220 950,220 950,335 740,335 740,380 760,380"/>
+
+  <!-- PUMP_CTL (green) -->
+  <polyline class="w" stroke="#2e7d32" points="590,260 660,260 660,190 740,190"/>
+  <text x="612" y="252" class="net" fill="#2e7d32">PUMP_CTL</text>
+
+  <!-- SENSE (green) -->
+  <polyline class="w" stroke="#2e7d32" points="240,230 370,230 370,260 390,260"/>
+  <text x="252" y="222" class="net" fill="#2e7d32">SENSE</text>
+
+  <!-- I2C (purple) -->
+  <polyline class="w" stroke="#6a1b9a" points="240,410 360,410 360,320 390,320"/>
+  <polyline class="w" stroke="#6a1b9a" points="240,440 375,440 375,360 390,360"/>
+  <text x="280" y="402" class="net" fill="#6a1b9a">SCL</text>
+  <text x="280" y="456" class="net" fill="#6a1b9a">SDA</text>
+
+  <!-- ============ Blue Pill ============ -->
+  <rect class="box" x="390" y="120" width="200" height="360" rx="6"/>
+  <text x="490" y="142" text-anchor="middle" class="name">STM32F103C8T6</text>
+  <text x="490" y="398" text-anchor="middle" class="sub">"Blue Pill" — Cortex-M3, 72 MHz</text>
+  <!-- left pins -->
+  <text x="398" y="164" class="pin">3V3</text>
+  <text x="398" y="204" class="pin">GND</text>
+  <text x="398" y="264" class="pin">PA0 · ADC1_IN0</text>
+  <text x="398" y="324" class="pin">PB6 · I2C1 SCL</text>
+  <text x="398" y="364" class="pin">PB7 · I2C1 SDA</text>
+  <!-- right pins -->
+  <text x="582" y="164" class="pin" text-anchor="end">5V</text>
+  <text x="582" y="204" class="pin" text-anchor="end">GND</text>
+  <text x="582" y="264" class="pin" text-anchor="end">PB0</text>
+  <text x="490" y="430" text-anchor="middle" class="sub">PC13 → onboard status LED</text>
+  <text x="490" y="446" text-anchor="middle" class="sub">(active low, no external wiring)</text>
+  <text x="490" y="468" text-anchor="middle" class="sub">SWD header → ST-Link V2</text>
+
+  <!-- ============ soil sensor ============ -->
+  <rect class="box" x="60" y="140" width="180" height="120" rx="6"/>
+  <text x="70" y="160" class="name" font-size="12">Capacitive Soil</text>
+  <text x="70" y="175" class="name" font-size="12">Moisture v1.2</text>
+  <text x="232" y="174" class="pin" text-anchor="end">VCC</text>
+  <text x="232" y="204" class="pin" text-anchor="end">GND</text>
+  <text x="232" y="234" class="pin" text-anchor="end">AOUT</text>
+  <text x="150" y="252" text-anchor="middle" class="sub">analog out ≈ 1.1–2.6 V</text>
+
+  <!-- ============ OLED ============ -->
+  <rect class="box" x="60" y="320" width="180" height="140" rx="6"/>
+  <text x="70" y="343" class="name">SSD1306 OLED</text>
+  <text x="70" y="357" class="sub">0.96" 128×64</text>
+  <text x="70" y="370" class="sub">I2C 0x3C · optional</text>
+  <text x="232" y="354" class="pin" text-anchor="end">VCC</text>
+  <text x="232" y="384" class="pin" text-anchor="end">GND</text>
+  <text x="232" y="414" class="pin" text-anchor="end">SCL</text>
+  <text x="232" y="444" class="pin" text-anchor="end">SDA</text>
+
+  <!-- ============ relay ============ -->
+  <rect class="box" x="740" y="120" width="190" height="180" rx="6"/>
+  <text x="835" y="142" text-anchor="middle" class="name">Relay Module 1-ch 5 V</text>
+  <text x="748" y="154" class="pin">VCC</text>
+  <text x="748" y="194" class="pin">IN</text>
+  <text x="748" y="234" class="pin">GND</text>
+  <text x="922" y="164" class="pin" text-anchor="end">COM</text>
+  <text x="922" y="224" class="pin" text-anchor="end">NO</text>
+  <text x="922" y="264" class="pin" text-anchor="end">NC (n/c)</text>
+  <text x="835" y="282" text-anchor="middle" class="sub">SRD-05VDC-SL-C · opto input</text>
+  <text x="835" y="295" text-anchor="middle" class="sub">driver transistor + flyback diode on board</text>
+
+  <!-- ============ pump ============ -->
+  <rect class="box" x="760" y="360" width="150" height="80" rx="6"/>
+  <text x="835" y="385" text-anchor="middle" class="name">5 V Pump</text>
+  <text x="835" y="401" text-anchor="middle" class="sub">mini submersible</text>
+  <text x="768" y="384" class="pin">+</text>
+  <text x="768" y="424" class="pin">−</text>
+  <text x="835" y="458" text-anchor="middle" class="sub">100 nF ceramic across terminals</text>
+
+  <!-- ============ supply ============ -->
+  <rect class="box" x="600" y="520" width="140" height="70" rx="6"/>
+  <text x="670" y="562" text-anchor="middle" class="name">5 V ≥ 1 A supply</text>
+  <text x="670" y="578" text-anchor="middle" class="sub">pump + relay (+ board)</text>
+  <text x="634" y="536" class="pin">+5</text>
+  <text x="686" y="536" class="pin">GND</text>
+
+  <!-- ============ legend / notes ============ -->
+  <rect x="60" y="540" width="480" height="130" rx="6" fill="#fffde7" stroke="#bbb"/>
+  <text x="75" y="562" class="note" font-weight="bold">Notes</text>
+  <text x="75" y="580" class="note">· Pump power flows: +5V → relay COM → NO → pump + ; pump − → GND.</text>
+  <text x="75" y="596" class="note">· Relay input is active-low on most modules (firmware default RELAY_ACTIVE_LOW=1).</text>
+  <text x="75" y="612" class="note">· Sensor and OLED run from 3.3 V — PA0 is not 5 V tolerant.</text>
+  <text x="75" y="628" class="note">· Never power the pump from the Blue Pill 5 V rail; use the dedicated supply.</text>
+  <text x="75" y="644" class="note">· All grounds joined at the GND rail. OLED module provides I2C pull-ups (4.7 kΩ).</text>
+  <text x="75" y="660" class="note">· Wire colors: red +5 V, blue 3.3 V, black GND, green signals, purple I2C.</text>
+</svg>

@@ -1,0 +1,21 @@
+# Build artifacts
+build/
+*.o
+*.elf
+*.bin
+*.hex
+*.map
+
+# Fetched CMSIS headers (make cmsis) -- vendor code stays out of the repo
+lib/
+
+# PlatformIO
+.pio/
+
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+
+# macOS
+.DS_Store
